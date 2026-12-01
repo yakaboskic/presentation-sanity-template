@@ -38,6 +38,17 @@ outputs:
 # ─── Shared inputs ──────────────────────────────────────────────────────────
 # Everything below is consumed identically by every presentation.
 
+# Imports take variables, figures and tables from another manifest (a shared
+# folder, a document-sanity paper), so a deck and the paper it presents quote
+# one number. `from` is a folder holding manifest.yaml, relative to this file.
+# Each kind is `all`, a list of names, or a `local_name: name_there` mapping.
+# An import that doesn't resolve stops the build.
+# imports:
+#   - from: ../shared
+#     variables: [cohort_size]
+#     figures: [study_design]         # → <FigureImage figure="study_design" />
+#     tables: all                     # → <DataTable table="cohort" />
+
 # Variables are read straight from this file by the `<DataValue>` component
 # (via @modyfi/vite-plugin-yaml) in both engines. Provenance metadata powers
 # the interactive provenance panel.
@@ -95,6 +106,12 @@ scenes:
 #   architecture:
 #     source: "figures/architecture.excalidraw"
 #     format: "svg"
+
+# Data tables: a csv, tsv or markdown file, read at build time and shown with
+# `<DataTable table="<key>" />` in a deck or a post.
+# tables:
+#   cohort:
+#     source: "tables/cohort.csv"
 
 # LaTeX-shaped citing: \cite{key} in a document, \bibliography where the
 # reference list should go. Sources are parsed and each entry formatted at

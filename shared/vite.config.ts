@@ -1,6 +1,14 @@
+import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import yaml from '@modyfi/vite-plugin-yaml'
+
+// When manifest.yaml has `imports:` or `tables:`, presentation-sanity writes
+// .cache/manifest.yaml before every build and dev run: the manifest with
+// imported variables merged in and each table's rows read from its file.
+// Components then read that file instead; without it they read manifest.yaml
+// itself. presentation-sanity checks for this alias by the path below.
+const resolvedManifest = fileURLToPath(new URL('../.cache/manifest.yaml', import.meta.url))
 
 // SLIDEV ONLY. This folder is a local Slidev *addon* (see ./package.json),
 // enabled for every deck by the root package.json's `"slidev": {"addons"}`.
@@ -21,11 +29,16 @@ export default defineConfig({
   // `@shared/composables/…`. A component copied into presentations/<name>/
   // to override the shared one keeps working unchanged. presentation-sanity
   // defines the same two aliases for the blogs.
+  // A list, not a map: Vite takes the first entry that matches, and the
+  // manifest alias has to be tried before `@project`.
   resolve: {
-    alias: {
-      '@project': fileURLToPath(new URL('..', import.meta.url)),
-      '@shared': fileURLToPath(new URL('.', import.meta.url)),
-    },
+    alias: [
+      ...(existsSync(resolvedManifest)
+        ? [{ find: '@project/manifest.yaml', replacement: resolvedManifest }]
+        : []),
+      { find: '@project', replacement: fileURLToPath(new URL('..', import.meta.url)) },
+      { find: '@shared', replacement: fileURLToPath(new URL('.', import.meta.url)) },
+    ],
   },
 
   // Lets `import manifest from '@project/manifest.yaml'` in components work.

@@ -13,6 +13,8 @@ type Variable = {
   data?: string[]
   command?: string
   updated?: string
+  /** Set on an imported variable: the manifest that defines it. */
+  origin?: string
 }
 
 const variables = (manifest?.variables ?? {}) as Record<string, Variable>
@@ -109,6 +111,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       </div>
 
       <p v-if="entry.updated" class="prov-updated">updated {{ entry.updated }}</p>
+      <p v-if="entry.origin" class="prov-updated">imported from {{ entry.origin }}</p>
     </aside>
   </Transition>
 </template>
