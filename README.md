@@ -172,7 +172,7 @@ imports:
     tables: all
 ```
 
-Then `<DataValue var="cohort_size" />`, `<FigureImage figure="study_design" />` and `<DataTable table="cohort" />` work like anything declared here, and the provenance panel says where an imported number is defined. An import that doesn't resolve stops the build. A table of this project's own goes under `tables:` with a `source:` csv, tsv or markdown file. The rules are in the [presentation-sanity README](https://github.com/yakaboskic/presentation-sanity#imports-and-tables).
+Then `<DataValue var="cohort_size" />`, `<FigureImage figure="study_design" />` and `<DataTable table="cohort" />` work like anything declared here, and the provenance panel says where an imported number is defined. An import that doesn't resolve stops the build. A table of this project's own goes under `tables:` with a `source:` csv, tsv or markdown file. [document-sanity](https://github.com/yakaboskic/document-sanity) reads the same block, so a talk and its paper can share one manifest; [sanitism](https://github.com/yakaboskic/sanitism) sets up a repository that way (`uvx sanitism init`). The rules are in the [presentation-sanity README](https://github.com/yakaboskic/presentation-sanity#imports-and-tables).
 
 ## Adding a manim scene
 
