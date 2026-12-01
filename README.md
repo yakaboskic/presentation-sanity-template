@@ -66,7 +66,7 @@ your-project/
 ├── shared/                 # the shared Vue layer, a local Slidev addon
 │   ├── package.json        #   (required: makes it an addon)
 │   ├── vite.config.ts      #   publicDir, the YAML plugin, @project/@shared aliases
-│   ├── components/         #   DataValue, ProvenancePanel, ManimFigure, FigureImage
+│   ├── components/         #   DataValue, ProvenancePanel, ManimFigure, FigureImage, DataTable
 │   ├── composables/
 │   ├── layouts/manim.vue   #   a full-screen manim slide
 │   ├── global-bottom.vue   #   mounts the provenance panel in every deck
@@ -159,6 +159,20 @@ In any deck or post, `<DataValue var="num_samples" />` renders `12,453`. **Click
 
 > [!TIP]
 > Keep a component tag off the *start* of a line. markdown-it reads a line beginning with `<Tag` as an HTML block and closes the paragraph around it; `presentation-sanity check` warns when it finds one.
+
+## Imports and tables
+
+A number, figure or table that also appears in a paper (or another project) is imported, not retyped. Uncomment the `imports:` block in `manifest.yaml`:
+
+```yaml
+imports:
+  - from: ../shared                   # a folder holding manifest.yaml
+    variables: [cohort_size]          # `all`, a list, or {local_name: name_there}
+    figures: [study_design]
+    tables: all
+```
+
+Then `<DataValue var="cohort_size" />`, `<FigureImage figure="study_design" />` and `<DataTable table="cohort" />` work like anything declared here, and the provenance panel says where an imported number is defined. An import that doesn't resolve stops the build. A table of this project's own goes under `tables:` with a `source:` csv, tsv or markdown file. The rules are in the [presentation-sanity README](https://github.com/yakaboskic/presentation-sanity#imports-and-tables).
 
 ## Adding a manim scene
 
