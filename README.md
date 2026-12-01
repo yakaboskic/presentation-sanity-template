@@ -342,7 +342,7 @@ The tool is pinned to a release tag in `pyproject.toml`, and `uv.lock` records t
 
 ```toml
 dependencies = [
-    "presentation-sanity @ git+https://github.com/yakaboskic/presentation-sanity.git@v0.4.4",
+    "presentation-sanity @ git+https://github.com/yakaboskic/presentation-sanity.git@v0.5.0",
 ]
 ```
 
