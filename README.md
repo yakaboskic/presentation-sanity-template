@@ -346,14 +346,17 @@ dependencies = [
 ]
 ```
 
-(The `manim` group's `"presentation-sanity[manim]"` has no URL of its own: uv takes it from this line, so there's one tag to change.) To upgrade, read the [release notes](https://github.com/yakaboskic/presentation-sanity/releases), change the tag on that line, then:
+(The `manim` group's `"presentation-sanity[manim]"` has no URL of its own: uv takes it from this line, so there's one tag to change.) To move to the newest release, read the [release notes](https://github.com/yakaboskic/presentation-sanity/releases), then:
 
 ```bash
-uv lock && uv sync                                  # resolve and install the new tag
-uv run presentation-sanity skills --force           # the skill that matches the new tool
+uvx presentation-sanity@latest update               # moves the pin, re-resolves uv.lock, refreshes the agent skill,
+                                                    #   and adds files shared/ lacks
+uv sync                                             # install it
 ```
 
-Edit the line rather than using `uv add` (which moves a git source into `[tool.uv.sources]`, a uv-only form), and avoid `@main`, which moves with every commit. Projects from an older template have `presentation-sanity[manim] @ …` on the dependency line itself; `presentation-sanity pages init` prints the edit that moves it into the group.
+`update` lists the files in `shared/` that differ from the new template and leaves them, since the difference may be your own edit. `update --shared` takes the template's version of each (review with `git diff`); a release's notes say when a feature needs it. `--dry-run` says what would change.
+
+By hand it is the same steps: change the tag, `uv lock && uv sync`, and `uv run presentation-sanity skills --force`. Edit the line rather than using `uv add` (which moves a git source into `[tool.uv.sources]`, a uv-only form), and avoid `@main`, which moves with every commit. Projects from an older template have `presentation-sanity[manim] @ …` on the dependency line itself; `presentation-sanity pages init` prints the edit that moves it into the group.
 
 <details>
 <summary><b>Moving a single-deck repo into a project</b></summary>
