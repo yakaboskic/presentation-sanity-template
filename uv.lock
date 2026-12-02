@@ -930,7 +930,7 @@ wheels = [
 [[package]]
 name = "presentation-sanity"
 version = "0.5.0"
-source = { git = "https://github.com/yakaboskic/presentation-sanity.git?rev=v0.5.0#0041f877b0e83bc18472c14b0260650862a4deea" }
+source = { git = "https://github.com/yakaboskic/presentation-sanity.git?rev=v0.5.0#f8f534426470cbcd17daaa2365bacdaf1a3a4b70" }
 dependencies = [
     { name = "pyyaml" },
 ]
